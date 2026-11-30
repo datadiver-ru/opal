@@ -1,0 +1,40 @@
+[package]
+name = "opal-transport"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+# Tor на Rust. rustls вместо системного TLS, встроенный SQLite для кэша каталога,
+# клиент onion-сервисов (релеи на .onion), мосты — на будущее (раздел 14.1).
+arti-client = { version = "0.48", default-features = false, features = [
+    "tokio", "rustls", "compression", "static-sqlite",
+    "onion-service-client", "bridge-client", "pt-client",
+] }
+futures-util = { version = "0.3.34", default-features = false, features = ["sink", "std"] }
+# os-rng — системный генератор случайных чисел (одноразовые ключи, NIP-44).
+nostr = { version = "0.45.7", default-features = false, features = ["std", "os-rng", "nip44"] }
+opal-core = { version = "0.1.0", path = "../core" }
+rand_core = { version = "0.6", features = ["getrandom"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde_json = "1.0.154"
+sha2 = "0.10"
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "net", "time", "sync"] }
+tokio-tungstenite = { version = "0.30.0", default-features = false, features = ["connect", "rustls-tls-webpki-roots"] }
+# HTTPS к сервису мостов Tor Project (moat.rs) — те же библиотеки, что уже под WebSocket.
+tokio-rustls = { version = "0.26", default-features = false, features = ["tls12"] }
+webpki-roots = "1"
+tor-rtcompat = { version = "0.48", default-features = false, features = ["tokio", "rustls"] }
+
+# Закрыть свои процессы мостов, которые Arti оставляет жить (ptproc.rs).
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Diagnostics_ToolHelp", "Win32_System_Threading"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+# Логи Arti в примерах (переменная RUST_LOG), в библиотеку не попадает.
+tracing-subscriber = { version = "0.3", default-features = false, features = ["env-filter", "fmt", "ansi"] }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Подписи значков на домашнем экране: система берёт их по языку телефона. -->
+<resources>
+    <string name="app_name">Opal</string>
+    <string name="label_calc">Calculator</string>
+    <string name="label_notes">Notes</string>
+</resources>

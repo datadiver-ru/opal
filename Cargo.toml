@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = ["core", "engine", "ffi", "media", "store", "transport"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+rust-version = "1.92"
+
+# Argon2 (64 МиБ) без оптимизации считается секундами — отладочное приложение
+# открывалось бы очень долго. Криптографию оптимизируем и в отладке.
+[profile.dev.package.argon2]
+opt-level = 3
+
+[profile.dev.package.blake2]
+opt-level = 3
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

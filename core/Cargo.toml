@@ -1,0 +1,21 @@
+[package]
+name = "opal-core"
+description = "Ядро мессенджера Опал: шифрование, адреса, транспорт"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["lib", "staticlib", "cdylib"]
+
+[dependencies]
+hkdf = "0.12"
+sha2 = "0.10"
+rand_core = { version = "0.6", features = ["getrandom"] }
+thiserror = "1"
+zeroize = { version = "1", features = ["derive"] }
+# Без libolm-compat: старые форматы libolm Опалу не нужны, меньше кода — меньше поверхность атаки.
+vodozemac = { version = "0.11", default-features = false, features = ["precomputed-tables"] }
+base64 = "0.23"
+chacha20poly1305 = { version = "0.10", default-features = false, features = ["alloc"] }

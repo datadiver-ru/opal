@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Опал</string>
+    <string name="label_calc">Калькулятор</string>
+    <string name="label_notes">Заметки</string>
+</resources>

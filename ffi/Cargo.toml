@@ -1,0 +1,44 @@
+[package]
+name = "opal-ffi"
+description = "Опал: C-интерфейс движка для приложения (Flutter, dart:ffi), обмен — JSON"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "opal_ffi"
+crate-type = ["cdylib", "rlib"]
+
+# Уничтожение данных по договору камней (Windows): консольная программа рядом с opal.exe.
+[[bin]]
+name = "opal-wipe"
+path = "src/bin/opal-wipe.rs"
+
+[dependencies]
+base64 = "0.23"
+opal-core = { version = "0.1.0", path = "../core" }
+opal-engine = { version = "0.1.0", path = "../engine" }
+opal-media = { version = "0.1.0", path = "../media" }
+opal-store = { version = "0.1.0", path = "../store" }
+opal-transport = { version = "0.1.0", path = "../transport" }
+rand_core = { version = "0.6", features = ["getrandom"] }
+serde_json = "1.0.154"
+zeroize = "1"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "sync", "time"] }
+tracing-subscriber = { version = "0.3", default-features = false, features = ["env-filter", "fmt"], optional = true }
+
+[features]
+# Только для отладки на телефоне: журнал Tor в logcat (adb logcat -s opal).
+# В обычных сборках выключен — журнал подключения не должен оставаться на устройстве.
+diag-log = ["dep:tracing-subscriber"]
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security_Cryptography", "Win32_System_Diagnostics_ToolHelp", "Win32_System_Threading"] }
+
+[dev-dependencies]
+futures-util = { version = "0.3.34", default-features = false, features = ["sink", "std"] }
+nostr = { version = "0.45.7", default-features = false, features = ["std"] }
+zeroize = "1"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "net", "signal", "sync", "time"] }
+tokio-tungstenite = { version = "0.30.0", default-features = false, features = ["connect", "rustls-tls-webpki-roots"] }

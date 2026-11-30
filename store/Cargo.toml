@@ -1,0 +1,22 @@
+[package]
+name = "opal-store"
+description = "Зашифрованное хранилище Опала: личность, контакты, переписка"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+# Argon2id — ключ из PIN: медленно и с большой памятью, чтобы PIN не перебирали.
+argon2 = { version = "0.5", default-features = false, features = ["alloc"] }
+# XChaCha20-Poly1305 — каждая запись шифруется отдельно, со случайным 24-байтным nonce.
+chacha20poly1305 = { version = "0.10", default-features = false, features = ["alloc"] }
+hkdf = "0.12"
+hmac = "0.12"
+opal-core = { version = "0.1.0", path = "../core" }
+rand_core = { version = "0.6", features = ["getrandom"] }
+# Та же версия, что у Arti: в сборке одна библиотека SQLite (встроенная, без системной).
+rusqlite = { version = "0.37", features = ["bundled"] }
+sha2 = "0.10"
+thiserror = "2"
+zeroize = { version = "1", features = ["derive"] }

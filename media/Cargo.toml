@@ -1,0 +1,10 @@
+[package]
+name = "opal-media"
+description = "Опал: фото и видео без метаданных — JPEG из пикселей, чистка MP4"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+# Нарочно без зависимостей: это код, который разбирает чужие файлы.
+[dependencies]

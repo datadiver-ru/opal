@@ -1,0 +1,11 @@
+/target/
+**/target/
+*.log
+.dart_tool/
+build/
+.idea/
+.vscode/
+*.keystore
+*.jks
+key.properties
+local.properties

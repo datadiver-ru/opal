@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#111316</color>
+    <!-- Подложки значков для маскировки. -->
+    <color name="disguise_calc_bg">#3C4043</color>
+    <color name="disguise_notes_bg">#E8A317</color>
+</resources>

@@ -1,0 +1,25 @@
+[package]
+name = "opal-engine"
+description = "Движок Опала: то, с чем говорит интерфейс — сеть, контакты, переписка"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+# Части фото и видео шифруются ключом файла (media.rs).
+chacha20poly1305 = { version = "0.10", default-features = false, features = ["alloc"] }
+futures-util = { version = "0.3.34", default-features = false, features = ["std"] }
+nostr = { version = "0.45.7", default-features = false, features = ["std", "os-rng", "nip44"] }
+opal-core = { version = "0.1.0", path = "../core" }
+opal-store = { version = "0.1.0", path = "../store" }
+opal-transport = { version = "0.1.0", path = "../transport" }
+rand_core = { version = "0.6", features = ["getrandom"] }
+sha2 = "0.10"
+thiserror = "2"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+zeroize = "1"
+
+[dev-dependencies]
+# Для тестового релея (transport/tests/support).
+tokio-tungstenite = { version = "0.30.0", default-features = false, features = ["connect", "rustls-tls-webpki-roots"] }
