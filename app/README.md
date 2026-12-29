@@ -1,4 +1,4 @@
-# Опал — приложение
+# Опал - приложение
 
 Интерфейс на Flutter поверх ядра на Rust (`../ffi`, своё C ABI с JSON).
 
@@ -15,11 +15,11 @@ flutter build apk --release --target-platform android-arm64
 
 ## Картинки и звуки
 
-- `assets/*.webp` — из `../art/` через `python ../tools/make-art.py` (промпты — `../art/PROMPTS.md`).
-- `assets/sounds/*.wav` — синтезируются `python ../tools/make-sounds.py`, ничего не скачивается.
+- `assets/*.webp` - из `../art/` через `python ../tools/make-art.py` (промпты - `../art/PROMPTS.md`).
+- `assets/sounds/*.wav` - синтезируются `python ../tools/make-sounds.py`, ничего не скачивается.
 
 ## Отладка
 
 Только в отладочной сборке: `OPAL_TEST_RELAY=ws://127.0.0.1:7777` (локальный релей
-`cargo run -p opal-ffi --example mock_relay -- 7777`, без Tor), `OPAL_DATA_DIR` — отдельная
-папка данных, `OPAL_SPLASH_SLOW=1` — медленная заставка.
+`cargo run -p opal-ffi --example mock_relay -- 7777`, без Tor), `OPAL_DATA_DIR` - отдельная
+папка данных, `OPAL_SPLASH_SLOW=1` - медленная заставка.
